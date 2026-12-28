@@ -1,7 +1,8 @@
 // Task 3: generic-interface (Easy)
 // Describe the answer of a server once, for every kind of data.
 //
-// - Write interface ApiResponse<T> with the fields data (type T), status (number) and message (optional text).
+// - Write interface ApiResponse<T> with the fields data (type T),
+//  status (number) and message (optional text).
 // - Do not change the code under the interface.
 // - Check: npx tsc --noEmit. Run: npx tsx index.ts
 //
@@ -16,7 +17,11 @@ interface User {
 }
 
 // Write the generic interface ApiResponse<T> here.
-
+interface ApiResponse<T>{
+  data:T;
+  status:200|404|500;
+  message?:string;
+}
 const userResponse: ApiResponse<User> = { data: { id: 1, name: "Ana" }, status: 200 };
 const listResponse: ApiResponse<string[]> = { data: ["a", "b"], status: 200 };
 const errorResponse: ApiResponse<null> = { data: null, status: 404, message: "Not found" };

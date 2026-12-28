@@ -20,10 +20,30 @@ async function getJson<T>(path: string): Promise<T> {
 }
 
 interface User { id: number; name: string; }
-interface Todo { id: number; completed: boolean; }
+interface Todo { id: number; completed:boolean }
 
 // Write async function loadDashboard(userId: number): Promise<Dashboard>
 // Dashboard has: name (text), total (number), done (number).
+interface Dashboard {
+  name: string;
+  total: number;
+  done: number;
+}
+
+async function loadDashboard(userId: number): Promise<Dashboard> {
+  const [user, todos] = await Promise.all([
+    getJson<User>(`/users/${userId}`),
+    getJson<Todo[]>(`/users/${userId}/todos`),
+  ]);
+
+  const done = todos.filter((todo) => todo.completed).length;
+
+  return {
+    name: user.name,
+    total: todos.length,
+    done,
+  };
+}
 
 const dashboard = await loadDashboard(1);
 
